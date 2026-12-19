@@ -9,7 +9,11 @@ Two modes:
 - **GitHub stats** (default): all your public contributions, your own repos included.
 - **CNCF**: only your contributions to CNCF projects, ranked by project with graduated, incubating and sandbox tiers.
 
-![example](https://YOUR-WORKER.workers.dev/api/card?username=octocat)
+![CNCF contributions example](https://contrib-pulse.contrib-pulse.workers.dev/api/card?username=yashwanthkumarsuruneni&ecosystem=cncf)
+
+![GitHub contributions example](https://contrib-pulse.contrib-pulse.workers.dev/api/card?username=yashwanthkumarsuruneni&theme=dark)
+
+**Try it:** [contrib-pulse.contrib-pulse.workers.dev](https://contrib-pulse.contrib-pulse.workers.dev/)
 
 ---
 
@@ -29,16 +33,16 @@ Your profile README lives in a repository with **exactly the same name as your u
 Add this line where you want the card, and replace `YOUR_USERNAME`:
 
 ```md
-![GitHub contributions](https://YOUR-WORKER.workers.dev/api/card?username=YOUR_USERNAME)
+![GitHub contributions](https://contrib-pulse.contrib-pulse.workers.dev/api/card?username=YOUR_USERNAME)
 ```
 
 For **CNCF contributions only**, add `&ecosystem=cncf`:
 
 ```md
-![CNCF contributions](https://YOUR-WORKER.workers.dev/api/card?username=YOUR_USERNAME&ecosystem=cncf)
+![CNCF contributions](https://contrib-pulse.contrib-pulse.workers.dev/api/card?username=YOUR_USERNAME&ecosystem=cncf)
 ```
 
-Prefer clicking? Open `https://YOUR-WORKER.workers.dev/`, type your username, pick your options, and copy the generated line.
+Prefer clicking? Open `https://contrib-pulse.contrib-pulse.workers.dev/`, type your username, pick your options, and copy the generated line.
 
 ### 3. Commit
 
@@ -50,16 +54,16 @@ The card is light by default. To show the dark card to people browsing GitHub in
 
 ```html
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://YOUR-WORKER.workers.dev/api/card?username=YOUR_USERNAME&theme=dark">
-  <img alt="GitHub contributions" src="https://YOUR-WORKER.workers.dev/api/card?username=YOUR_USERNAME">
+  <source media="(prefers-color-scheme: dark)" srcset="https://contrib-pulse.contrib-pulse.workers.dev/api/card?username=YOUR_USERNAME&theme=dark">
+  <img alt="GitHub contributions" src="https://contrib-pulse.contrib-pulse.workers.dev/api/card?username=YOUR_USERNAME">
 </picture>
 ```
 
 ### Optional: show both cards
 
 ```md
-![GitHub contributions](https://YOUR-WORKER.workers.dev/api/card?username=YOUR_USERNAME)
-![CNCF contributions](https://YOUR-WORKER.workers.dev/api/card?username=YOUR_USERNAME&ecosystem=cncf)
+![GitHub contributions](https://contrib-pulse.contrib-pulse.workers.dev/api/card?username=YOUR_USERNAME)
+![CNCF contributions](https://contrib-pulse.contrib-pulse.workers.dev/api/card?username=YOUR_USERNAME&ecosystem=cncf)
 ```
 
 ---

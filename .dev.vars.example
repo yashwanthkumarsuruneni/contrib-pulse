@@ -1,0 +1,6 @@
+# Local dev only (copy to .dev.vars, which is git-ignored). Values come from your
+# GitHub App's settings page: App ID, and a private key you generate there.
+GITHUB_APP_ID=123456
+GITHUB_APP_PRIVATE_KEY="-----BEGIN RSA PRIVATE KEY-----\n...\n-----END RSA PRIVATE KEY-----"
+# Optional: skips one API call per token refresh
+# GITHUB_APP_INSTALLATION_ID=12345678

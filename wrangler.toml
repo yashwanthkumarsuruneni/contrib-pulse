@@ -1,0 +1,9 @@
+name = "contrib-pulse"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+
+# GitHub App credentials (no personal access tokens):
+#   npx wrangler secret put GITHUB_APP_ID
+#   npx wrangler secret put GITHUB_APP_PRIVATE_KEY   # paste the .pem from the app's settings page
+# Optional: npx wrangler secret put GITHUB_APP_INSTALLATION_ID
+# For local dev, put the same keys in .dev.vars (see .dev.vars.example).

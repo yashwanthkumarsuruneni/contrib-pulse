@@ -26,7 +26,7 @@ export function landingPage(origin) {
   <select id="y"><option value="1">last 12 months</option><option value="2">2 years</option><option value="3">3 years</option><option value="5">5 years</option></select>
   <button>Generate</button>
 </form>
-<pre id="md">![GitHub contributions](${o}/api/card?username=YOUR_USERNAME)</pre>
+<pre id="md">![GitHub contributions](${o}/YOUR_USERNAME)</pre>
 <div id="preview"></div>
 <h2>Options</h2>
 <ul>
@@ -46,7 +46,8 @@ export function landingPage(origin) {
     const t = document.getElementById('t').value;
     const y = document.getElementById('y').value;
     const eco = document.getElementById('e').value;
-    const src = '${o}/api/card?username=' + u + (t !== 'light' ? '&theme=' + t : '') + (eco !== 'github' ? '&ecosystem=' + eco : '') + (y !== '1' ? '&years=' + y : '');
+    const qs = [t !== 'light' ? 'theme=' + t : '', eco !== 'github' ? 'ecosystem=' + eco : '', y !== '1' ? 'years=' + y : ''].filter(Boolean).join('&');
+    const src = '${o}/' + u + (qs ? '?' + qs : '');
     document.getElementById('md').textContent = '![' + (eco === 'cncf' ? 'CNCF' : 'GitHub') + ' contributions](' + src + ')';
     const img = new Image();
     img.src = src;

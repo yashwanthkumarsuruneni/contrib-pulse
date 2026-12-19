@@ -29,11 +29,25 @@ function svgResponse(svg, status, maxAge) {
   });
 }
 
-async function handleCard(url, env) {
+/**
+ * Routes:
+ *   /                       landing page + snippet generator
+ *   /<username>?…           card (short form)
+ *   /api/card?username=…    card (long form, kept for compatibility)
+ */
+export function route(url) {
+  if (url.pathname === '/') return { type: 'landing' };
+  if (url.pathname === '/api/card') return { type: 'card', username: url.searchParams.get('username') ?? '' };
+  const m = url.pathname.match(/^\/([^/]+)\/?$/);
+  // Only names that could be GitHub logins; favicon.ico, robots.txt etc. fall through to 404.
+  if (m && USERNAME_RE.test(m[1])) return { type: 'card', username: m[1] };
+  return { type: 'notfound' };
+}
+
+async function handleCard(url, env, username) {
   getToken ??= createAppAuth(env);
   const params = url.searchParams;
   const theme = resolveTheme(params);
-  const username = params.get('username') ?? '';
   const years = clampInt(params.get('years'), 1, 5, 1);
   const limit = clampInt(params.get('limit'), 1, 10, 5);
 
@@ -65,10 +79,11 @@ export default {
     const url = new URL(request.url);
 
     if (request.method !== 'GET') return new Response('Method not allowed', { status: 405 });
-    if (url.pathname === '/') {
+    const r = route(url);
+    if (r.type === 'landing') {
       return new Response(landingPage(url.origin), { headers: { 'Content-Type': 'text/html; charset=utf-8' } });
     }
-    if (url.pathname !== '/api/card') return new Response('Not found', { status: 404 });
+    if (r.type === 'notfound') return new Response('Not found', { status: 404 });
 
     // Edge cache keyed on the full URL (username + theme + options).
     const cache = caches.default;
@@ -76,7 +91,7 @@ export default {
     const cached = await cache.match(cacheKey);
     if (cached) return cached;
 
-    const response = await handleCard(url, env);
+    const response = await handleCard(url, env, r.username);
     if (response.status === 200) ctx.waitUntil(cache.put(cacheKey, response.clone()));
     return response;
   },

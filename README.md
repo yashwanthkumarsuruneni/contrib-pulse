@@ -157,6 +157,8 @@ GITHUB_APP_ID=123456 GITHUB_APP_PRIVATE_KEY="$(cat path/to/app.pem)" \
 npm run preview -- --sample light > sample.svg     # no credentials needed
 ```
 
+Run the Worker locally with `npm run dev`. Put `GITHUB_APP_ID` and `GITHUB_APP_PRIVATE_KEY` in a `.dev.vars` file first; Wrangler reads local secrets from there. It is already in `.gitignore`.
+
 Tests: `npm test`.
 
 ### How it works

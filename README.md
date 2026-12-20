@@ -101,7 +101,7 @@ The longer form `/api/card?username=YOUR_USERNAME&…` also works.
 
 ## FAQ
 
-**The card shows a broken image or an error.** Check the username in the URL: it must match your GitHub username exactly. The error card says what went wrong.
+**The card shows a broken image or an error.** Check the username in the URL: it must match your GitHub username exactly. The error card says what went wrong. Error cards are cached for only 60 seconds, so a fixed URL works again within a minute.
 
 **My latest contributions aren't showing.** Cards are cached for about an hour, both by the service and by GitHub's image proxy. Check back later.
 

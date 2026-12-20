@@ -81,7 +81,7 @@ Your username goes in the path: `https://card.contrib-pulse.workers.dev/YOUR_USE
 | `limit` | `1` to `10`: rows in the vertical layout (the strip always shows 4) | `5` |
 | `identity` | `true` adds your avatar, name and @username (useful outside your profile, e.g. in a blog post) | off |
 | `accent` | hex colour without `#`, tints the glow | blue |
-| `hide_border` | `true` | |
+| `hide_border` | `true` removes the card's border | off |
 
 Example: `https://card.contrib-pulse.workers.dev/octocat?ecosystem=cncf&theme=dim&years=3`
 
